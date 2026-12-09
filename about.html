@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Image/favicon.PNG">
+    <title>Uffu Art</title>
+    <script src="https://kit.fontawesome.com/c28e069e97.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            margin: 0;
+            background-color: hsl(0, 0%, 0%);
+            background-image: url('Image/Background.PNG');
+        }
+
+        .site-wrapper {
+            background-color: hsl(0, 0%, 70%, 0);
+            width: 100%;
+            min-height: 100vh;
+            z-index: 0;
+        }
+
+        .site-main {
+            background: linear-gradient(
+                45deg,
+                hsl(260, 100%, 5%),
+                hsla(260, 100%, 15%, 1),
+                hsla(260, 100%, 25%, 1),
+                hsla(260, 100%, 15%, 1),
+                hsl(260, 100%, 5%)
+            );
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+       .site-main > .inner {
+            display: flex;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1;
+            gap: 24px;
+            padding: 0 24px;
+        }
+
+        .home {
+            background: linear-gradient(to bottom, hsl(0, 0%, 0%), hsl(40, 100%, 10%));
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 0 24px 0 24px;
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            align-items: center;
+            border-width: 0 12px 0 12px;
+            border-style: solid;
+            border-color: hsl(0, 0%, 0%);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            height: auto;
+            width: 100%;
+            gap: clamp(16px, 8vw, 200px);
+            color: hsl(0, 0%, 100%);
+            font-size: 1.5em;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            float: left;
+        }
+
+        .img1 {
+            width: 80%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .greeting {
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .artwork {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            border-radius: 50px;
+            transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+            filter: drop-shadow(0 0 2rem hsla(0, 0%, 0%, 1));
+        }
+        
+        .artwork:hover {
+            filter: drop-shadow(0 0 3rem hsla(0, 0%, 0%, 1));
+            transform: scale(1.03);
+        }
+
+        .greet {
+            font-size:3em;
+            color: hsl(35, 100%, 60%);
+            margin: 12px 0 0 0;
+            z-index: 10;
+
+            background: linear-gradient(
+                to bottom,
+                hsl(35, 100%, 60%),
+                hsl(50, 100%, 50%),
+                hsl(35, 100%, 50%),
+                hsl(50, 100%, 50%)
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .greet:hover {
+            transform: scale(1.05);
+        }
+
+        .greet2 {
+            font-size: 1.25em;
+            text-align: center;
+            color: hsl(0, 0%, 100%);
+            margin: 12px 24px 12px 24px;
+            text-shadow: 5px 5px 1px hsla(0, 0%, 0%, 1);
+        }
+
+        .portals {
+            background: linear-gradient(to bottom, hsl(0, 0%, 0%), hsl(40, 100%, 10%));
+            flex: 0 0 298px;
+            min-width: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 0 24px 0 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-width: 0 12px 0 12px;
+            border-style: solid;
+            border-color: hsl(0, 0%, 0%);
+        }
+
+        .portal {
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-button {
+            background: linear-gradient(
+                to bottom,
+                hsl(35, 100%, 60%),
+                hsl(50, 100%, 50%),
+                hsl(35, 100%, 50%),
+                hsl(50, 100%, 50%)
+            );
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: auto;
+            height: auto;
+            padding: 0px 24px 0px 24px;
+            margin: 12px 0 12px 0;   
+            border-radius: 12px;
+            text-align: center;
+
+            filter: drop-shadow(0 0 0.25rem hsl(0, 0%, 0%));
+            transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+        }
+
+        .home-button:hover {
+            filter: drop-shadow(0 0 0.3rem hsla(50, 100%, 50%, 1));
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 850px) {
+            .site-main > .inner {
+                flex-direction: column;
+                padding: 0 16px;
+                gap: 0;
+            }
+
+            .home {
+                min-height: auto;
+                padding: 0 16px 24px;
+            }
+
+            .portals {
+                flex-basis: auto;
+                min-height: auto;
+                width: 100%;
+                padding: 0 16px 24px;
+            }
+
+            .header {
+                gap: 16px;
+            }
+
+            .logo {
+                width: min(150px, 35%);
+            }
+
+            .greet {
+                font-size: clamp(2rem, 10vw, 3em);
+            }
+
+            .greet2 {
+                font-size: clamp(1rem, 5vw, 1.5em);
+                margin: 12px 0 12px 0;
+            }
+        }
+
+        .button {
+            width: 200px;
+            height: auto;
+            margin: 12px 0 0 0;
+            filter: drop-shadow(0 0 0.25rem hsla(40, 100%, 50%, 1));
+            transition: width 0.3s ease-in-out, filter 0.3s ease-in-out;
+        }
+
+        .button:hover {
+            filter: drop-shadow(0 0 0.5rem hsla(50, 100%, 50%, 1));
+            width: 220px;
+        }
+
+        .me {
+            margin: 48px 0 12px 0;
+            color: white;
+            text-align: center;
+            padding: 0 25px 0 25px;
+            font-size: 1.2em;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="site-wrapper">
+        <div class="site-main">
+            <div class="inner">
+                <section id="home-section" class="home">
+                    <div class="header">
+                        <img src="Image/Logo3.PNG" alt="Uffu Art Logo" class="logo">
+                        <p>Artist / Ilustrator</p>
+                    </div>
+                    
+                    <a href="index.html" style="text-decoration: none; align-items: center; justify-content: center; display: flex; flex-direction: row;">
+                        <div class="home-button">
+                            <i class="fa-solid fa-house" style="color: black; font-size: 0.8em;"></i>
+                            <p style="color: black; font-size: 0.9em; margin:0; text-decoration: none; padding: 6px 0 6px 6px; font-family: Arial, Helvetica, sans-serif;">
+                                <strong>Back to Home Page</strong>
+                            </p>
+                        </div>
+                    </a>
+                    <div class="img1">
+                        <img src="Image/Img1.PNG" alt="Artwork 1" class="artwork">
+                    </div>
+                    <div class="greeting">
+                        <p class="greet">WHO IS UFFU?</p>
+                        <p class="greet2">
+                            I am a character designer who focuses on fantasy characters to bring a fantasy world to life as a piece of art that can be directly enjoyed.
+                            <br>
+                            <br>
+                            My work begins with an imagination, then is developed with visual elements that are suitable to create a strong fantasy character identity
+                        </p>
+                    </div>
+                </section>
+                <section class="portals">
+                    <p class="me">
+                        <strong>What do you want to know about me?</strong>
+                        <!-- my arts gallery, skills, my background and other places you can find me. -->
+                    </p>
+
+                    <div class="portal">    
+                        <a href="arts.html" class="portallink">
+                            <img src="Image/Button/ArtsButton2.PNG" alt="button" class="button">
+                        </a>
+
+                        <a href="about.html" class="portallink">
+                            <img src="Image/Button/AboutButton2.PNG" alt="button" class="button">
+                        </a>
+
+                        <a href="skills.html" class="portallink">
+                            <img src="Image/Button/SkillsButton2.PNG" alt="button" class="button">
+                        </a>
+
+                        <a href="socials.html" class="portallink">
+                            <img src="Image/Button/SocialsButton2.PNG" alt="button" class="button">
+                        </a>
+                    </div>
+
+                    <p style="text-align: center; color: hsl(0, 0%, 100%); margin: 48px 0 12px 0; padding: 0 25px 0 25px;">
+                        my arts gallery, skills, my background and other places you can find me.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
