@@ -198,6 +198,15 @@
             justify-content: center;
         }
 
+        .button-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 0 0 0;
+        }
+
         .home-button {
             background: linear-gradient(
                 to bottom,
@@ -212,7 +221,7 @@
             width: auto;
             height: auto;
             padding: 0px 24px 0px 24px;
-            margin: 24px 0 24px 0;   
+            margin: 12px 0 24px 0;
             border-radius: 12px;
             text-align: center;
 
@@ -257,6 +266,7 @@
 
             .header {
                 gap: 16px;
+            font-size: clamp(1rem, 5vw, 1.5em);
             }
 
             .logo {
@@ -271,10 +281,16 @@
                 font-size: clamp(1rem, 5vw, 1.5em);
             }
 
+            .button-container {
+                flex-direction: column;
+                gap: 0;
+                margin: 0 0 0 0;
+            }
+
             .home-button {
                 width: 100%;
                 padding: 0px 12px 0px 12px;
-                margin: 12px 0 12px 0;
+                margin: 6px 0 6px 0;
             }
         }
 
@@ -312,17 +328,28 @@
                         <p>Artist / Ilustrator</p>
                     </div>
                     <h1 class="greet">Art Gallery</h1>
-                    <p style="text-align: center; color: hsl(0, 0%, 100%, 0.5);margin: 0; font-size: 0.8em;">
-                        Click on an artwork for details
+                    <p style="text-align: center; color: hsl(0, 0%, 100%, 1);margin: 6px 0 6px 0; font-size: 0.9em;">
+                        Click on an artwork for details &
+                        <span style="color: hsl(40, 100%, 50%);">feel free if you have a feedback</span>
                     </p>
-                    <a href="index.html" style="text-decoration: none; align-items: center; justify-content: center; display: flex; flex-direction: row; gap: 6px;">
-                        <div class="home-button">
-                            <i class="fa-solid fa-house" style="color: black; font-size: 0.8em;"></i>
-                            <p style="color: black; font-size: 0.9em; margin:0; text-decoration: none; padding: 6px 0 6px 6px; font-family: Arial, Helvetica, sans-serif;">
-                                <strong>Back to Home Page</strong>
-                            </p>
-                        </div>
-                    </a>
+                    <div class="button-container">
+                        <a href="index.html" style="text-decoration: none; align-items: center; justify-content: center; display: flex; flex-direction: row; gap: 6px;">
+                            <div class="home-button">
+                                <i class="fa-solid fa-house" style="color: black; font-size: 0.8em;"></i>
+                                <p style="color: black; font-size: 0.9em; margin:0; text-decoration: none; padding: 6px 0 6px 6px; font-family: Arial, Helvetica, sans-serif;">
+                                    <strong>Back to Home Page</strong>
+                                </p>
+                            </div>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mailto:uffuart@gmail.com" target="_blank" style="text-decoration: none; align-items: center; justify-content: center; display: flex; flex-direction: row; gap: 6px;">
+                            <div class="home-button">
+                                <i class="fa-solid fa-lightbulb" style="color: black; font-size: 0.8em;"></i>
+                                <p style="color: black; font-size: 0.9em; margin:0; text-decoration: none; padding: 6px 0 6px 6px; font-family: Arial, Helvetica, sans-serif;">
+                                    <strong>FeedBack</strong>
+                                </p>
+                            </div>
+                        </a>
+                    </div>
                     <div class="artgallery">
                         <div class="artwork-container">
                             <a href="nyiroro.html">

@@ -119,7 +119,7 @@
         .greet {
             font-size:3em;
             color: hsl(35, 100%, 60%);
-            margin: 12px 0 12px 0;
+            margin: 0 0 0 0;
 
             background: linear-gradient(
                 to bottom,
@@ -279,6 +279,7 @@
 
             .header {
                 gap: 16px;
+                font-size: clamp(1rem, 5vw, 1.5em);
             }
 
             .logo {
@@ -287,10 +288,6 @@
 
             .greet {
                 font-size: clamp(2rem, 10vw, 3em);
-            }
-
-            .greet2 {
-                font-size: clamp(1rem, 5vw, 1.5em);
             }
 
             .link-text {
@@ -380,6 +377,15 @@
                             <i class="fa-brands fa-discord" id="logo"></i>
                             <p class="link-text">
                                 <strong>uffu_art</strong>
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mailto:uffuart@gmail.com" target="_blank" class="link">
+                        <div class="link-container">
+                            <i class="fa-solid fa-envelope" id="logo"></i>
+                            <p class="link-text">
+                                <strong>uffuart@gmail.com</strong>
                             </p>
                         </div>
                     </a>
